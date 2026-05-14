@@ -1,0 +1,92 @@
+.section {
+  padding: 7rem 0;
+  background-color: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8933A' stroke-width='0.4' opacity='0.1'%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Cellipse cx='40' cy='22' rx='5' ry='17'/%3E%3Cellipse cx='40' cy='58' rx='5' ry='17'/%3E%3Cellipse cx='22' cy='40' rx='17' ry='5'/%3E%3Cellipse cx='58' cy='40' rx='17' ry='5'/%3E%3Cellipse cx='27' cy='27' rx='5' ry='17' transform='rotate(45 27 27)'/%3E%3Cellipse cx='53' cy='53' rx='5' ry='17' transform='rotate(45 53 53)'/%3E%3Cellipse cx='53' cy='27' rx='5' ry='17' transform='rotate(-45 53 27)'/%3E%3Cellipse cx='27' cy='53' rx='5' ry='17' transform='rotate(-45 27 53)'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+  position: relative;
+}
+
+.headerLabel {
+  font-family: var(--font-cinzel), serif;
+  font-size: 0.62rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--saffron);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.headerLabel::before,
+.headerLabel::after {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.52rem;
+}
+
+.headerTitle {
+  font-family: var(--font-cormorant), serif;
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  color: var(--crimson);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.headerDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.headerDivider::before,
+.headerDivider::after {
+  content: '';
+  display: block;
+  width: 90px;
+  height: 1px;
+}
+
+.headerDivider::before {
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.headerDivider::after {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.viewAll {
+  text-align: center;
+  margin-top: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
