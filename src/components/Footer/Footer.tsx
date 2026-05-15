@@ -14,7 +14,7 @@ export default function Footer() {
       </div>
 
       <div className="container">
-        <div className={styles.grid}>
+        <div className={styles.grid} data-gsap="stagger">
           <div className={styles.logoSection}>
             <Link href="/" className={styles.logoWrap}>
               <span className={styles.logoHim}>HIM</span>
@@ -36,9 +36,9 @@ export default function Footer() {
           <div>
             <h4 className={styles.columnTitle}>Explore</h4>
             <ul className={styles.links}>
-              <li><Link href="#shop" className={styles.link}>Shop All</Link></li>
-              <li><Link href="#about" className={styles.link}>Our Story</Link></li>
-              <li><Link href="#" className={styles.link}>Journal</Link></li>
+              <li><Link href="/shop" className={styles.link}>Shop All</Link></li>
+              <li><Link href="/about" className={styles.link}>Our Story</Link></li>
+              <li><Link href="/journal" className={styles.link}>Journal</Link></li>
               <li><Link href="#" className={styles.link}>Wholesale</Link></li>
             </ul>
           </div>
@@ -48,7 +48,7 @@ export default function Footer() {
             <ul className={styles.links}>
               <li><Link href="#" className={styles.link}>FAQ</Link></li>
               <li><Link href="#" className={styles.link}>Shipping & Returns</Link></li>
-              <li><Link href="#contact" className={styles.link}>Contact Us</Link></li>
+              <li><Link href="/contact" className={styles.link}>Contact Us</Link></li>
             </ul>
           </div>
 

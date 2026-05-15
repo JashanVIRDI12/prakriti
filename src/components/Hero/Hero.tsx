@@ -49,32 +49,7 @@ export default function Hero() {
         <Mandala />
       </div>
 
-      <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true">
-        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-          <path d="M2 70 L2 2 L70 2" stroke="currentColor" strokeWidth="1.5"/>
-          <circle cx="2" cy="2" r="3" fill="currentColor"/>
-          <path d="M14 2 Q2 2 2 14" stroke="currentColor" strokeWidth="0.7" opacity="0.5"/>
-        </svg>
-      </div>
-      <div className={`${styles.corner} ${styles.cornerTR}`} aria-hidden="true">
-        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-          <path d="M70 70 L70 2 L2 2" stroke="currentColor" strokeWidth="1.5"/>
-          <circle cx="70" cy="2" r="3" fill="currentColor"/>
-          <path d="M58 2 Q70 2 70 14" stroke="currentColor" strokeWidth="0.7" opacity="0.5"/>
-        </svg>
-      </div>
-      <div className={`${styles.corner} ${styles.cornerBL}`} aria-hidden="true">
-        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-          <path d="M2 2 L2 70 L70 70" stroke="currentColor" strokeWidth="1.5"/>
-          <circle cx="2" cy="70" r="3" fill="currentColor"/>
-        </svg>
-      </div>
-      <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true">
-        <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
-          <path d="M70 2 L70 70 L2 70" stroke="currentColor" strokeWidth="1.5"/>
-          <circle cx="70" cy="70" r="3" fill="currentColor"/>
-        </svg>
-      </div>
+
 
       <div className={styles.content}>
         <span className={styles.eyebrow}>

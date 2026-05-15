@@ -39,30 +39,7 @@ export default function PageHeader({ eyebrow, title, description }: PageHeaderPr
         <PageHeaderMandala />
       </div>
 
-      <div className={`${styles.corner} ${styles.cornerTL}`} aria-hidden="true">
-        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <path d="M2 54 L2 2 L54 2" stroke="currentColor" strokeWidth="1.2"/>
-          <circle cx="2" cy="2" r="2.5" fill="currentColor"/>
-        </svg>
-      </div>
-      <div className={`${styles.corner} ${styles.cornerTR}`} aria-hidden="true">
-        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <path d="M54 54 L54 2 L2 2" stroke="currentColor" strokeWidth="1.2"/>
-          <circle cx="54" cy="2" r="2.5" fill="currentColor"/>
-        </svg>
-      </div>
-      <div className={`${styles.corner} ${styles.cornerBL}`} aria-hidden="true">
-        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <path d="M2 2 L2 54 L54 54" stroke="currentColor" strokeWidth="1.2"/>
-          <circle cx="2" cy="54" r="2.5" fill="currentColor"/>
-        </svg>
-      </div>
-      <div className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true">
-        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
-          <path d="M54 2 L54 54 L2 54" stroke="currentColor" strokeWidth="1.2"/>
-          <circle cx="54" cy="54" r="2.5" fill="currentColor"/>
-        </svg>
-      </div>
+
 
       <div className={styles.content}>
         <span className={styles.eyebrow}>

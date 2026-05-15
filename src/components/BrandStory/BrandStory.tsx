@@ -74,7 +74,7 @@ export default function BrandStory() {
 
       <div className="container">
         <div className={styles.layout}>
-          <div className={styles.textSide}>
+          <div className={styles.textSide} data-gsap="fade-up">
             <span className={styles.eyebrow}>True to Our Roots</span>
             <h2 className={styles.title}>
               From the Himalayas<br />
@@ -99,7 +99,7 @@ export default function BrandStory() {
             </p>
           </div>
 
-          <div className={styles.featuresSide}>
+          <div className={styles.featuresSide} data-gsap="stagger">
             {features.map((f, i) => (
               <div key={i} className={styles.feature}>
                 <div className={styles.featureIcon}>{f.icon}</div>

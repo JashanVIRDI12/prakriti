@@ -8,7 +8,7 @@ export default function ProductGrid() {
   return (
     <section id="shop" className={styles.section}>
       <div className="container">
-        <div className={styles.header}>
+        <div className={styles.header} data-gsap="section-header">
           <span className={styles.headerLabel}>Our Collection</span>
           <h2 className={styles.headerTitle}>Pure By Nature</h2>
           <div className={styles.headerDivider}>
@@ -21,12 +21,12 @@ export default function ProductGrid() {
             </svg>
           </div>
         </div>
-        <div className={styles.grid}>
+        <div className={styles.grid} data-gsap="stagger">
           {featured.map((product) => (
             <ProductCard key={product.slug} {...product} />
           ))}
         </div>
-        <div className={styles.viewAll}>
+        <div className={styles.viewAll} data-gsap="fade-up">
           <Link href="/shop" className="btn-outline" style={{ color: "var(--crimson)", borderColor: "var(--crimson)" }}>
             View Full Collection
           </Link>

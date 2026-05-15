@@ -129,21 +129,18 @@ export default function ContactPage() {
           position: relative;
           z-index: 1;
         }
-        @media (max-width: 900px) {
-          .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
-        }
-
         .contact-channels {
           display: flex;
           flex-direction: column;
-          gap: 1.75rem;
+          gap: 1.5rem;
         }
         .contact-channel {
           display: block;
-          padding: 1.5rem;
+          padding: 1.4rem 1.5rem;
           border: 1px solid rgba(200, 147, 58, 0.22);
           background: rgba(255, 255, 255, 0.5);
           transition: all 0.3s ease;
+          text-decoration: none;
         }
         .contact-channel:hover {
           border-color: var(--gold);
@@ -157,15 +154,16 @@ export default function ContactPage() {
           text-transform: uppercase;
           color: var(--saffron);
           display: block;
-          margin-bottom: 0.6rem;
+          margin-bottom: 0.5rem;
         }
         .contact-label {
           font-family: var(--font-cormorant), serif;
           font-style: italic;
-          font-size: 1.45rem;
+          font-size: 1.4rem;
           color: var(--crimson);
           display: block;
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.4rem;
+          word-break: break-all;
         }
         .contact-detail {
           font-size: 0.85rem;
@@ -174,7 +172,7 @@ export default function ContactPage() {
           display: block;
         }
         .contact-hours {
-          padding: 1.5rem;
+          padding: 1.4rem 1.5rem;
           border: 1px dashed rgba(200, 147, 58, 0.35);
         }
         .contact-hours p {
@@ -187,8 +185,11 @@ export default function ContactPage() {
         .contact-note {
           font-size: 0.82rem;
           color: rgba(26, 14, 10, 0.45);
+          font-style: normal;
+          font-family: var(--font-dm-sans), sans-serif;
         }
 
+        /* ── Form ── */
         .contact-form {
           padding: 2.5rem;
           background: #fff;
@@ -220,10 +221,7 @@ export default function ContactPage() {
           margin-bottom: 1rem;
         }
         .form-divider { display: flex; align-items: center; gap: 0.5rem; }
-        .form-divider span {
-          height: 1px;
-          background: rgba(200, 147, 58, 0.35);
-        }
+        .form-divider span { height: 1px; background: rgba(200, 147, 58, 0.35); }
         .form-divider span:first-child { width: 50px; }
         .form-divider span:last-child { flex: 1; }
 
@@ -246,7 +244,7 @@ export default function ContactPage() {
           background: transparent;
           border: none;
           border-bottom: 1px solid rgba(200, 147, 58, 0.35);
-          padding: 0.6rem 0;
+          padding: 0.7rem 0;
           font-family: var(--font-cormorant), serif;
           font-style: italic;
           font-size: 1.1rem;
@@ -254,6 +252,8 @@ export default function ContactPage() {
           outline: none;
           transition: border-color 0.3s ease;
           font-weight: 400;
+          min-height: 44px;
+          width: 100%;
         }
         .field textarea {
           resize: vertical;
@@ -261,6 +261,7 @@ export default function ContactPage() {
           font-size: 0.95rem;
           font-style: normal;
           line-height: 1.7;
+          min-height: 120px;
         }
         .field select {
           appearance: none;
@@ -282,6 +283,32 @@ export default function ContactPage() {
         }
         .contact-form .btn-primary {
           margin-top: 1rem;
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 900px) {
+          .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+          .contact-section { padding: 4rem 0 5.5rem; }
+          .contact-form { padding: 2rem; }
+          .contact-form::before { inset: 6px; }
+        }
+
+        @media (max-width: 480px) {
+          .contact-section { padding: 3rem 0 4.5rem; }
+          .contact-channel { padding: 1.25rem; }
+          .contact-channel:hover { transform: none; }
+          .contact-label { font-size: 1.25rem; word-break: break-word; }
+          .contact-hours { padding: 1.25rem; }
+          .contact-form { padding: 1.5rem; }
+          .contact-form::before { display: none; }
+          .form-title { font-size: 1.75rem; }
+          .field input,
+          .field select,
+          .field textarea { font-size: 1rem; }
+          .contact-channels { gap: 1.1rem; }
         }
       `}</style>
     </>

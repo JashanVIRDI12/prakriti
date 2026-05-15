@@ -20,7 +20,7 @@ export default function JournalPage() {
 
       <section className="journal-section">
         <div className="container">
-          <article className="journal-feature">
+          <article className="journal-feature" data-gsap="fade-up">
             <div className="journal-feature-meta">
               <span className="journal-cat">{feature.category}</span>
               <span className="journal-date">{feature.date}</span>
@@ -48,7 +48,7 @@ export default function JournalPage() {
             <span></span>
           </div>
 
-          <div className="journal-grid">
+          <div className="journal-grid" data-gsap="stagger">
             {rest.map((entry) => (
               <article key={entry.slug} className="journal-card">
                 <div className="journal-card-meta">
@@ -70,33 +70,23 @@ export default function JournalPage() {
         .journal-section {
           padding: 6rem 0 8rem;
           background-color: var(--ivory);
-          position: relative;
-          overflow: hidden;
+          position: relative; overflow: hidden;
         }
         .journal-section::before {
-          content: '';
-          position: absolute; inset: 0;
+          content: ''; position: absolute; inset: 0;
           background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8933A' stroke-width='0.4' opacity='0.07'%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Cellipse cx='40' cy='22' rx='5' ry='17'/%3E%3Cellipse cx='40' cy='58' rx='5' ry='17'/%3E%3C/g%3E%3C/svg%3E");
           pointer-events: none;
         }
         .journal-feature {
-          max-width: 760px;
-          margin: 0 auto 4rem;
-          text-align: center;
-          position: relative;
-          z-index: 1;
+          max-width: 760px; margin: 0 auto 4rem;
+          text-align: center; position: relative; z-index: 1;
         }
         .journal-feature-meta {
           font-family: var(--font-cinzel), serif;
-          font-size: 0.6rem;
-          letter-spacing: 3px;
-          text-transform: uppercase;
-          color: var(--saffron);
+          font-size: 0.6rem; letter-spacing: 3px;
+          text-transform: uppercase; color: var(--saffron);
           margin-bottom: 1.5rem;
-          display: flex;
-          justify-content: center;
-          gap: 0.65rem;
-          flex-wrap: wrap;
+          display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap;
         }
         .journal-cat { color: var(--saffron); }
         .journal-date { color: rgba(26, 14, 10, 0.45); }
@@ -104,102 +94,77 @@ export default function JournalPage() {
         .journal-feature-title {
           font-family: var(--font-cormorant), serif;
           font-style: italic;
-          font-size: clamp(2.5rem, 5vw, 4rem);
-          color: var(--crimson);
-          line-height: 1.1;
-          margin-bottom: 1.5rem;
+          font-size: clamp(2.25rem, 5vw, 4rem);
+          color: var(--crimson); line-height: 1.1; margin-bottom: 1.5rem;
         }
         .journal-feature-title a { transition: color 0.3s ease; }
         .journal-feature-title a:hover { color: var(--saffron); }
         .journal-feature-excerpt {
-          font-size: 1.08rem;
-          line-height: 1.85;
-          color: rgba(26, 14, 10, 0.72);
-          margin-bottom: 1.75rem;
-          max-width: 600px;
-          margin-left: auto;
-          margin-right: auto;
+          font-size: 1.05rem; line-height: 1.85;
+          color: rgba(26, 14, 10, 0.72); margin-bottom: 1.75rem;
+          max-width: 600px; margin-left: auto; margin-right: auto;
         }
         .journal-feature-cta {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
+          display: inline-flex; align-items: center; gap: 0.5rem;
           font-family: var(--font-cinzel), serif;
-          font-size: 0.62rem;
-          letter-spacing: 2.5px;
-          text-transform: uppercase;
-          color: var(--crimson);
-          padding-bottom: 0.4rem;
-          border-bottom: 1px solid var(--gold);
-          transition: gap 0.3s ease;
+          font-size: 0.62rem; letter-spacing: 2.5px;
+          text-transform: uppercase; color: var(--crimson);
+          padding-bottom: 0.4rem; border-bottom: 1px solid var(--gold);
+          transition: gap 0.3s ease; min-height: 44px;
         }
         .journal-feature-cta:hover { gap: 0.85rem; }
-
         .journal-divider {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 1rem;
-          margin: 5rem 0 4rem;
-          position: relative;
-          z-index: 1;
+          display: flex; align-items: center; justify-content: center;
+          gap: 1rem; margin: 4rem 0 3.5rem; position: relative; z-index: 1;
         }
-        .journal-divider span {
-          height: 1px;
-          width: 100px;
-        }
-        .journal-divider span:first-child {
-          background: linear-gradient(to right, transparent, var(--gold));
-        }
-        .journal-divider span:last-child {
-          background: linear-gradient(to left, transparent, var(--gold));
-        }
-
+        .journal-divider span { height: 1px; width: 100px; }
+        .journal-divider span:first-child { background: linear-gradient(to right, transparent, var(--gold)); }
+        .journal-divider span:last-child { background: linear-gradient(to left, transparent, var(--gold)); }
         .journal-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 3rem 2.5rem;
-          position: relative;
-          z-index: 1;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2.5rem 2.5rem;
+          position: relative; z-index: 1;
         }
-        @media (min-width: 900px) {
-          .journal-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        .journal-card {
-          padding: 1.5rem 0;
-          border-top: 1px solid rgba(200, 147, 58, 0.25);
-        }
+        .journal-card { padding: 1.5rem 0; border-top: 1px solid rgba(200, 147, 58, 0.25); }
         .journal-card-meta {
           font-family: var(--font-cinzel), serif;
-          font-size: 0.55rem;
-          letter-spacing: 2.5px;
-          text-transform: uppercase;
-          margin-bottom: 1rem;
-          display: flex;
-          gap: 0.65rem;
+          font-size: 0.55rem; letter-spacing: 2.5px;
+          text-transform: uppercase; margin-bottom: 0.9rem;
+          display: flex; gap: 0.65rem; flex-wrap: wrap;
         }
         .journal-card-title {
           font-family: var(--font-cormorant), serif;
           font-style: italic;
-          font-size: clamp(1.5rem, 2.5vw, 2rem);
-          color: var(--ink);
-          line-height: 1.2;
-          margin-bottom: 0.75rem;
+          font-size: clamp(1.45rem, 2.5vw, 2rem);
+          color: var(--ink); line-height: 1.2; margin-bottom: 0.75rem;
         }
         .journal-card-title a { transition: color 0.3s ease; }
         .journal-card-title a:hover { color: var(--crimson); }
         .journal-card-excerpt {
-          font-size: 0.95rem;
-          line-height: 1.8;
-          color: rgba(26, 14, 10, 0.62);
-          margin-bottom: 1rem;
+          font-size: 0.93rem; line-height: 1.8;
+          color: rgba(26, 14, 10, 0.62); margin-bottom: 1rem;
         }
         .journal-read-more {
           font-family: var(--font-cinzel), serif;
-          font-size: 0.55rem;
-          letter-spacing: 2px;
-          text-transform: uppercase;
-          color: var(--saffron);
+          font-size: 0.55rem; letter-spacing: 2px;
+          text-transform: uppercase; color: var(--saffron);
+        }
+
+        @media (max-width: 768px) {
+          .journal-section { padding: 4rem 0 5.5rem; }
+          .journal-feature { margin-bottom: 3rem; }
+          .journal-divider { margin: 3rem 0 2.5rem; }
+          .journal-grid { gap: 2rem; }
+        }
+        @media (max-width: 480px) {
+          .journal-section { padding: 3rem 0 4.5rem; }
+          .journal-feature { margin-bottom: 2.5rem; }
+          .journal-feature-excerpt { font-size: 0.95rem; }
+          .journal-divider { margin: 2.5rem 0 2rem; }
+          .journal-divider span { width: 60px; }
+          .journal-grid { grid-template-columns: 1fr; gap: 0; }
+          .journal-card { padding: 1.25rem 0; }
         }
       `}</style>
     </>
